@@ -27,7 +27,7 @@ header h1{font-size:clamp(32px,6vw,52px)}
 #map .dot{fill:#d6202f;stroke:#fff;stroke-width:5}#map .dot.now{fill:#fff;stroke:#d6202f;stroke-width:9}
 #map text{fill:#1d2b4f;font:700 34px Inter,sans-serif}
 #map .q{fill:#c9d6f3;font-size:20px}
-#pv{margin:14px 0 0;background:#ffffff22;border-radius:10px;padding:10px 12px;color:#fff;font-weight:600;display:flex;flex-wrap:wrap;gap:10px;align-items:center}#pv[hidden]{display:none}#next{display:none}#pv input{flex:1 1 220px;accent-color:var(--red);height:44px}
+#pv{margin:14px 0 0;background:#ffffff22;border-radius:10px;padding:10px 12px;color:#fff;font-weight:600;display:flex;flex-wrap:wrap;gap:10px;align-items:center}#pv[hidden]{display:none}#next{display:none}.day.later{opacity:.35;filter:grayscale(.7)}#pv input{flex:1 1 220px;accent-color:var(--red);height:44px}
 #map .lake{fill:#ffffff22}
 .next{margin:10px 0 0;font-size:16px;color:#fff}
 .next b{color:#fff}
@@ -133,7 +133,7 @@ main{padding:18px 0 6px}
 <header><div class="wrap">
 <div class="hdr"><img src="badges/logo.webp" alt=""><h1>Paris and the Alps, day by day</h1></div>
 <p class="sub">14 days, December 21 to January 3. Slide to follow the trip day by day.</p>
-<svg id="map" viewBox="0 70 1530 765" role="img" aria-label="Route map of the days opened so far"></svg>
+<svg id="map" viewBox="0 70 1530 765" role="img" aria-label="Route map of the trip"></svg>
 <p class="next" id="next"></p>
 <div id="pv" hidden><label for="sl">Days shown</label> <input type="range" id="sl" min="0" max="14" value="14"> <output id="slv">14 of 14</output></div>
 </div></header>
@@ -167,12 +167,12 @@ function draw(){
   const TONE={paris:'t-paris',plane:'t-travel',home:'t-travel',train:'t-swiss',glacier:'t-swiss',mountain:'t-swiss',chalet:'t-swiss',lake:'t-lake'};
   const rich=v=>E(v).replace(/\*\*(.+?)\*\*/g,'<span class="hl">$1</span>');
   document.getElementById('grid').innerHTML=D.map((x,i)=>{
-    if(!open[i]){const o=opensAt(x.d);return '<article class="day locked"><div><div class="n">Day '+(i+1)+' · '+E(label(x.d))+'</div><div class="big">'+(i+1)+'</div></div>'+U('s-gift','bow')+'<div class="op">Opens '+E(W[o.getDay()]+' '+M[o.getMonth()]+' '+o.getDate())+' at 6 PM</div></article>'}
+    if(false){const o=opensAt(x.d);return '<article class="day locked"><div><div class="n">Day '+(i+1)+' · '+E(label(x.d))+'</div><div class="big">'+(i+1)+'</div></div>'+U('s-gift','bow')+'<div class="op">Opens '+E(W[o.getDay()]+' '+M[o.getMonth()]+' '+o.getDate())+' at 6 PM</div></article>'}
     const IMG=n=>'<img src="badges/'+n+'.webp" alt="" loading="lazy">';
     const slot=(ic,k,v,im)=>'<div class="slot">'+(im?IMG(im):U(ic))+'<div><span class="k">'+k+'</span>'+(v?rich(v):'<span class="tbd">Coming soon</span>')+'</div></div>';
     const sc=x.scene||'paris';
     const hero=x.hero?'<div class="hero badge '+(TONE[sc]||'t-paris')+'"><div class="n">Day '+(i+1)+' · '+E(label(x.d))+'</div><img src="badges/'+E(x.hero)+'.webp" alt="'+E(x.title)+'"></div><div class="body"><h3>'+E(x.title)+'</h3>':'<div class="hero '+(TONE[sc]||'t-paris')+'">'+U('s-'+sc,'art')+'<div class="n">Day '+(i+1)+' · '+E(label(x.d))+'</div><h3>'+E(x.title)+'</h3></div><div class="body">';
-    return '<article class="day'+(i===todayIdx?' today':'')+(!first&&i===last?' fresh':'')+'">'+hero+'<div class="pl">'+E(x.place)+'</div>'+(x.travel?'<p class="tr">'+U('i-route')+'<span>'+E(x.travel)+'</span></p>':'')+slot('i-food','Food',x.food,x.foodImg)+slot('i-act','Activity',x.activity,x.actImg)+'<div class="slot dodo">'+(x.sleepImg?IMG(x.sleepImg):U('i-bed'))+'<span>On va dodo à « '+E(x.sleep||x.night)+' »</span></div></div></article>'}).join('');
+    return '<article class="day'+(i===last&&last<13?' today':'')+(!open[i]?' later':'')+(!first&&i===last?' fresh':'')+'">'+hero+'<div class="pl">'+E(x.place)+'</div>'+(x.travel?'<p class="tr">'+U('i-route')+'<span>'+E(x.travel)+'</span></p>':'')+slot('i-food','Food',x.food,x.foodImg)+slot('i-act','Activity',x.activity,x.actImg)+'<div class="slot dodo">'+(x.sleepImg?IMG(x.sleepImg):U('i-bed'))+'<span>On va dodo à « '+E(x.sleep||x.night)+' »</span></div></div></article>'}).join('');
   const svg=document.getElementById('map');
   let s='<image href="badges/map.webp" x="0" y="0" width="1530" height="835"/>';
   LEGS.forEach(([d,day])=>{if(last>=day)s+='<path class="leg u" d="'+d+'"/><path class="leg on" d="'+d+'"/>'});
