@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Paris and the Alps, day by day</title>
 <meta name="claude:search" content="A 14-day travel roadmap shaped like an evening advent calendar. Each day's tile opens at 6 PM two evenings before, revealing the place, travel, food and activity, while a small route map draws itself as the days open. Bold red doors on a snowy white page with a blue map band.">
+<meta name="theme-color" content="#2b59c3">
+<link rel="icon" href="badges/logo.webp">
+<link rel="apple-touch-icon" href="badges/logo.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -88,6 +91,26 @@ header .wrap{position:relative}
 .hdr{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
 .hdr img{width:120px;height:auto;filter:drop-shadow(0 6px 14px #0005)}
 
+@media(max-width:560px){
+.wrap{padding:0 14px}
+header{padding:18px 0 14px}
+.hdr{gap:12px;flex-wrap:nowrap}
+.hdr img{width:64px}
+header h1{font-size:28px}
+.sub{font-size:15px;margin:8px 0 12px}
+#map{border-radius:10px}
+.next{font-size:15px}
+main{padding:18px 0 6px}
+.grid{grid-template-columns:1fr;gap:16px}
+.day{min-height:0}
+.locked{min-height:150px}
+.locked .big{font-size:56px}
+.locked .bow{width:70px;height:46px}
+.hero.badge img{height:180px}
+.body h3{font-size:23px}
+.slot{font-size:16px;padding:10px 12px}
+.slot img{width:52px;height:52px}
+}
 @media(prefers-reduced-motion:no-preference){.day.fresh{animation:pop .6s ease-out}@keyframes pop{from{transform:scale(.96);opacity:.4}to{transform:none;opacity:1}}}
 </style>
 </head>
